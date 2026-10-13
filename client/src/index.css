@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* ─── Dark-mode variant for Tailwind 4 ─────────────────────────────────────
+   Tailwind 4 uses @variant instead of config-based darkMode.
+   We use [html.light] so default (no class) → dark, .light → light.          */
+@variant dark (&:where(html:not(.light) *));
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* ─── CSS Custom Properties ─────────────────────────────────────────────── */
+:root {
+  /* Dark theme (default) */
+  --bg:           #0b0f17;
+  --bg-secondary: #0f1623;
+  --surface:      rgba(18, 24, 38, 0.85);
+  --border:       rgba(255,255,255,0.08);
+  --border-muted: rgba(255,255,255,0.05);
+  --text:         #f1f5f9;
+  --text-muted:   #94a3b8;
+  --text-dim:     #64748b;
+  --glass-bg:     rgba(18, 24, 38, 0.75);
+  --glass-nav:    rgba(11, 15, 23, 0.88);
+  --scroll-track: #0b0f17;
+  --scroll-thumb: #1f2937;
+}
+
+html.light {
+  /* Light theme overrides */
+  --bg:           #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --surface:      rgba(255,255,255,0.90);
+  --border:       rgba(0,0,0,0.09);
+  --border-muted: rgba(0,0,0,0.05);
+  --text:         #0f172a;
+  --text-muted:   #475569;
+  --text-dim:     #94a3b8;
+  --glass-bg:     rgba(255,255,255,0.82);
+  --glass-nav:    rgba(255,255,255,0.90);
+  --scroll-track: #f1f5f9;
+  --scroll-thumb: #cbd5e1;
+}
+
+/* ─── Base body / html theming ──────────────────────────────────────────── */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* ─── Custom scrollbars ─────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 8px; height: 8px; }
+::-webkit-scrollbar-track  { background: var(--scroll-track); }
+::-webkit-scrollbar-thumb  { background: var(--scroll-thumb); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+
+/* ─── Glass helpers ─────────────────────────────────────────────────────── */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-nav {
+  background: var(--glass-nav);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+/* ─── Theme-aware surface card ──────────────────────────────────────────── */
+.surface {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* ─── Utility: theme bg / text helpers used by JSX ─────────────────────── */
+.theme-bg         { background-color: var(--bg);           color: var(--text); }
+.theme-bg-sec     { background-color: var(--bg-secondary); }
+.theme-text       { color: var(--text); }
+.theme-text-muted { color: var(--text-muted); }
+.theme-text-dim   { color: var(--text-dim); }
+.theme-border     { border-color: var(--border); }
