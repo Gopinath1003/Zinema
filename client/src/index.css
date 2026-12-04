@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
 @import "tailwindcss";
 
 /* ─── Dark-mode variant for Tailwind 4 ─────────────────────────────────────
@@ -10,43 +12,89 @@
     box-sizing: border-box;
   }
   body {
-    font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     overflow-x: hidden;
     transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Inter', sans-serif;
   }
 }
 
 /* ─── CSS Custom Properties ─────────────────────────────────────────────── */
 :root {
   /* Dark theme (default) */
-  --bg:           #0b0f17;
-  --bg-secondary: #0f1623;
-  --surface:      rgba(18, 24, 38, 0.85);
-  --border:       rgba(255,255,255,0.08);
-  --border-muted: rgba(255,255,255,0.05);
-  --text:         #f1f5f9;
-  --text-muted:   #94a3b8;
-  --text-dim:     #64748b;
-  --glass-bg:     rgba(18, 24, 38, 0.75);
-  --glass-nav:    rgba(11, 15, 23, 0.88);
-  --scroll-track: #0b0f17;
-  --scroll-thumb: #1f2937;
+  --bg:               #09090b;
+  --bg-secondary:     #111114;
+  --footer-bg:        #070709;
+  --surface:          rgba(24, 24, 27, 0.88);
+  --surface-solid:    #18181b;
+  --surface-subtle:   rgba(24, 24, 27, 0.55);
+  --surface-elevated: #222226;
+  --hover-bg:         rgba(39, 39, 42, 0.65);
+  --input-bg:         rgba(9, 9, 11, 0.85);
+  --input-border:     #3f3f46;
+  --border:           rgba(255, 255, 255, 0.08);
+  --border-strong:    rgba(255, 255, 255, 0.12);
+  --border-muted:     rgba(255, 255, 255, 0.05);
+  --text:             #fafafa;
+  --text-strong:      #ffffff;
+  --text-muted:       #a1a1aa;
+  --text-dim:         #71717a;
+  --glass-bg:         rgba(18, 18, 22, 0.78);
+  --glass-nav:        rgba(9, 9, 11, 0.90);
+  --scroll-track:     #09090b;
+  --scroll-thumb:     #27272a;
+  --skeleton-bg:      #18181b;
+  --media-bg:         #09090b;
+
+  /* Brand & semantic colors */
+  --accent:           #e11d48;
+  --accent-light:     #fb7185;
+  --accent-dark:      #be123c;
+  --accent-contrast:  #ffffff;
+  --accent-soft:      rgba(225, 29, 72, 0.12);
+  --accent-border:    rgba(225, 29, 72, 0.35);
+  --accent-glow:      rgba(225, 29, 72, 0.20);
+
+  --danger:           #f43f5e;
+  --danger-soft:      rgba(244, 63, 94, 0.14);
+  --danger-border:    rgba(244, 63, 94, 0.35);
+
+  --success:          #10b981;
+  --success-soft:     rgba(16, 185, 129, 0.14);
+  --success-border:   rgba(16, 185, 129, 0.35);
+
+  --trailer-bg:       #e11d48;
+  --trailer-hover:    #be123c;
 }
 
 html.light {
   /* Light theme overrides */
-  --bg:           #f8fafc;
-  --bg-secondary: #f1f5f9;
-  --surface:      rgba(255,255,255,0.90);
-  --border:       rgba(0,0,0,0.09);
-  --border-muted: rgba(0,0,0,0.05);
-  --text:         #0f172a;
-  --text-muted:   #475569;
-  --text-dim:     #94a3b8;
-  --glass-bg:     rgba(255,255,255,0.82);
-  --glass-nav:    rgba(255,255,255,0.90);
-  --scroll-track: #f1f5f9;
-  --scroll-thumb: #cbd5e1;
+  --bg:               #fafafa;
+  --bg-secondary:     #f4f4f5;
+  --footer-bg:        #f4f4f5;
+  --surface:          rgba(255, 255, 255, 0.92);
+  --surface-solid:    #ffffff;
+  --surface-subtle:   rgba(244, 244, 245, 0.75);
+  --surface-elevated: #f4f4f5;
+  --hover-bg:         rgba(228, 228, 231, 0.70);
+  --input-bg:         #ffffff;
+  --input-border:     #d4d4d8;
+  --border:           rgba(0, 0, 0, 0.08);
+  --border-strong:    rgba(0, 0, 0, 0.14);
+  --border-muted:     rgba(0, 0, 0, 0.05);
+  --text:             #18181b;
+  --text-strong:      #09090b;
+  --text-muted:       #52525b;
+  --text-dim:         #71717a;
+  --glass-bg:         rgba(255, 255, 255, 0.84);
+  --glass-nav:        rgba(255, 255, 255, 0.90);
+  --scroll-track:     #f4f4f5;
+  --scroll-thumb:     #d4d4d8;
+  --skeleton-bg:      #e4e4e7;
+  --media-bg:         #18181b;
 }
 
 /* ─── Base body / html theming ──────────────────────────────────────────── */
@@ -59,7 +107,7 @@ body {
 ::-webkit-scrollbar        { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track  { background: var(--scroll-track); }
 ::-webkit-scrollbar-thumb  { background: var(--scroll-thumb); border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
 /* ─── Glass helpers ─────────────────────────────────────────────────────── */
 .glass-panel {
@@ -85,10 +133,198 @@ body {
   color: var(--text);
 }
 
-/* ─── Utility: theme bg / text helpers used by JSX ─────────────────────── */
-.theme-bg         { background-color: var(--bg);           color: var(--text); }
-.theme-bg-sec     { background-color: var(--bg-secondary); }
-.theme-text       { color: var(--text); }
-.theme-text-muted { color: var(--text-muted); }
-.theme-text-dim   { color: var(--text-dim); }
-.theme-border     { border-color: var(--border); }
+/* ─── Utility: theme bg / text / border helpers ─────────────────────────── */
+.theme-bg               { background-color: var(--bg); color: var(--text); }
+.theme-bg-sec           { background-color: var(--bg-secondary); }
+.theme-footer           { background-color: var(--footer-bg); border-color: var(--border); }
+.theme-surface          { background: var(--surface-solid); border-color: var(--border); color: var(--text); }
+.theme-surface-subtle   { background: var(--surface-subtle); border-color: var(--border); }
+.theme-surface-elevated { background: var(--surface-elevated); border-color: var(--border-strong); color: var(--text); }
+.theme-skeleton         { background-color: var(--skeleton-bg); border-color: var(--border); }
+.theme-media-bg         { background-color: var(--media-bg); }
+.theme-text             { color: var(--text); }
+.theme-text-strong      { color: var(--text-strong); }
+.theme-text-muted       { color: var(--text-muted); }
+.theme-text-dim         { color: var(--text-dim); }
+.theme-border           { border-color: var(--border); }
+.theme-border-strong    { border-color: var(--border-strong); }
+.theme-border-muted     { border-color: var(--border-muted); }
+
+/* ─── Inputs ────────────────────────────────────────────────────────────── */
+.theme-input {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--text-strong);
+}
+.theme-input::placeholder {
+  color: var(--text-dim);
+}
+.theme-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+/* ─── Navigation & Buttons ──────────────────────────────────────────────── */
+.theme-nav-item {
+  color: var(--text-muted);
+}
+.theme-nav-item:hover {
+  color: var(--text-strong);
+  background: var(--hover-bg);
+}
+
+.theme-btn-ghost {
+  color: var(--text-muted);
+}
+.theme-btn-ghost:hover {
+  color: var(--text-strong);
+}
+
+.theme-btn-primary {
+  background: linear-gradient(to right, var(--accent-light), var(--accent));
+  color: var(--accent-contrast);
+  box-shadow: 0 10px 25px -5px var(--accent-glow);
+}
+.theme-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.theme-btn-trailer {
+  background-color: var(--trailer-bg);
+  color: #ffffff;
+}
+.theme-btn-trailer:hover {
+  background-color: var(--trailer-hover);
+}
+
+/* ─── Accent & Semantic Helpers ─────────────────────────────────────────── */
+.theme-accent-text {
+  color: var(--accent);
+}
+.theme-accent-hover:hover {
+  color: var(--accent);
+}
+.theme-accent-gradient-text {
+  background: linear-gradient(to right, var(--accent-light), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.theme-accent-badge {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.theme-accent-dot {
+  background-color: var(--accent);
+}
+.theme-accent-glow {
+  background-color: var(--accent-soft);
+}
+.theme-accent-ring {
+  --tw-ring-color: var(--accent-border);
+}
+.theme-accent-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+.theme-card-hover:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 20px 30px -10px var(--accent-glow);
+}
+.theme-spinner {
+  border-color: var(--accent-soft);
+  border-top-color: var(--accent-light);
+}
+
+/* Semantic: Danger / Favourites */
+.theme-danger-text {
+  color: var(--danger);
+}
+.theme-danger-badge {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+.theme-danger-active {
+  background-color: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -4px var(--danger-border);
+}
+.theme-danger-hover:hover {
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+/* Semantic: Success / Watched */
+.theme-success-text {
+  color: var(--success);
+}
+.theme-success-badge {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+.theme-success-active {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -4px var(--success-border);
+}
+.theme-success-hover:hover {
+  color: var(--success);
+  border-color: var(--success-border);
+}
+
+/* Semantic: Watchlist active button */
+.theme-watchlist-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: 0 8px 20px -4px var(--accent-border);
+}
+.theme-watchlist-hover:hover {
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+/* Card overlay quick-action idle button */
+.theme-overlay-btn {
+  background: rgba(24, 24, 27, 0.88);
+  color: #fafafa;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.theme-overlay-btn:hover {
+  color: #ffffff;
+}
+
+/* ─── MovieDetails backdrop theme blending ──────────────────────────────── */
+.theme-backdrop-img {
+  filter: brightness(0.6) contrast(1.05);
+}
+html.light .theme-backdrop-img {
+  filter: brightness(0.95);
+  opacity: 0.25;
+}
+.theme-backdrop-overlay-t {
+  background: linear-gradient(
+    to top,
+    var(--bg),
+    color-mix(in srgb, var(--bg) 75%, transparent),
+    color-mix(in srgb, var(--bg) 42%, transparent)
+  );
+}
+.theme-backdrop-overlay-r {
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--bg) 92%, transparent),
+    color-mix(in srgb, var(--bg) 55%, transparent),
+    color-mix(in srgb, var(--bg) 82%, transparent)
+  );
+}
+.theme-backdrop-overlay-b {
+  background: linear-gradient(to bottom, transparent, var(--bg));
+}

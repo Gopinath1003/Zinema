@@ -3,14 +3,12 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import { getMovieDetails } from "../services/api";
 import { useMovieContext } from "../context/MovieContext";
 import { useAuth } from "../context/AuthContext";
-import { useTheme } from "../context/ThemeContext";
 import MovieCard from "../components/MovieCard";
 
 function MovieDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { isDark } = useTheme();
   const {
     isFavorite,
     addToFavs,
@@ -53,8 +51,8 @@ function MovieDetails() {
   if (loading) {
     return (
       <div className="min-h-[80vh] flex flex-col items-center justify-center space-y-4">
-        <div className="w-14 h-14 rounded-full border-4 border-amber-500/20 border-t-amber-400 animate-spin"></div>
-        <p className={`text-sm font-medium ${isDark ? "text-slate-400" : "text-slate-600"}`}>
+        <div className="w-14 h-14 rounded-full border-4 theme-spinner animate-spin"></div>
+        <p className="text-sm font-medium theme-text-muted">
           Loading film presentation...
         </p>
       </div>
@@ -63,24 +61,20 @@ function MovieDetails() {
 
   if (error || !movie) {
     return (
-      <div
-        className={`max-w-xl mx-auto my-20 p-8 rounded-3xl text-center space-y-4 border ${
-          isDark ? "glass-panel border-slate-800" : "bg-white border-slate-200 shadow-md"
-        }`}
-      >
-        <div className="w-16 h-16 mx-auto rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-500 text-2xl">
+      <div className="max-w-xl mx-auto my-20 p-8 rounded-3xl text-center space-y-4 border glass-panel shadow-md">
+        <div className="w-16 h-16 mx-auto rounded-full border theme-danger-badge flex items-center justify-center text-2xl">
           <i className="fa-solid fa-triangle-exclamation"></i>
         </div>
-        <h2 className={`text-xl font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
+        <h2 className="text-xl font-bold theme-text-strong">
           Film Not Found
         </h2>
-        <p className={`text-sm ${isDark ? "text-slate-400" : "text-slate-600"}`}>
+        <p className="text-sm theme-text-muted">
           {error || "Could not retrieve film information."}
         </p>
         <div className="pt-2">
           <button
             onClick={() => navigate(-1)}
-            className="px-6 py-2.5 rounded-xl text-xs font-bold text-slate-950 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 transition"
+            className="px-6 py-2.5 rounded-xl text-xs font-bold theme-btn-primary transition"
           >
             Go Back
           </button>
@@ -174,56 +168,32 @@ function MovieDetails() {
           <img
             src={bgImage}
             alt=""
-            className={`w-full h-full object-cover object-top scale-105 transform motion-safe:transition-transform duration-1000 ${
-              isDark ? "filter brightness-60 contrast-105" : "filter brightness-95 opacity-25"
-            }`}
+            className="w-full h-full object-cover object-top scale-105 transform motion-safe:transition-transform duration-1000 theme-backdrop-img"
           />
 
           {/* Gradients to seamlessly blend into background theme */}
-          {isDark ? (
-            <>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f17] via-[#0b0f17]/70 to-[#0b0f17]/40"></div>
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0b0f17]/90 via-[#0b0f17]/50 to-[#0b0f17]/80"></div>
-              <div className="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-b from-transparent to-[#0b0f17]"></div>
-            </>
-          ) : (
-            <>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#f8fafc] via-[#f8fafc]/80 to-[#f8fafc]/50"></div>
-              <div className="absolute inset-0 bg-gradient-to-r from-[#f8fafc]/95 via-[#f8fafc]/70 to-[#f8fafc]/85"></div>
-              <div className="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-b from-transparent to-[#f8fafc]"></div>
-            </>
-          )}
+          <div className="absolute inset-0 theme-backdrop-overlay-t"></div>
+          <div className="absolute inset-0 theme-backdrop-overlay-r"></div>
+          <div className="absolute inset-x-0 bottom-0 h-96 theme-backdrop-overlay-b"></div>
         </div>
       )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12 relative z-10">
         {/* Navigation Breadcrumb / Back button */}
-        <div
-          className={`flex items-center gap-3 text-xs font-semibold ${
-            isDark ? "text-slate-400" : "text-slate-600"
-          }`}
-        >
+        <div className="flex items-center gap-3 text-xs font-semibold theme-text-muted">
           <button
             onClick={() => navigate(-1)}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border transition ${
-              isDark
-                ? "bg-slate-900/80 hover:bg-slate-800 border-slate-800 text-slate-200"
-                : "bg-white hover:bg-slate-100 border-slate-200 text-slate-700 shadow-sm"
-            }`}
+            className="flex items-center gap-2 px-3 py-1.5 rounded-xl border theme-surface-elevated hover:opacity-90 shadow-sm transition"
           >
             <i className="fa-solid fa-arrow-left"></i>
             <span>Back</span>
           </button>
           <span>/</span>
-          <Link to="/home" className="hover:text-amber-500 transition">
+          <Link to="/home" className="theme-accent-hover transition">
             Browse
           </Link>
           <span>/</span>
-          <span
-            className={`truncate max-w-xs ${
-              isDark ? "text-slate-200" : "text-slate-800 font-semibold"
-            }`}
-          >
+          <span className="truncate max-w-xs theme-text font-semibold">
             {movie.title}
           </span>
         </div>
@@ -232,11 +202,7 @@ function MovieDetails() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Movie Poster with glow */}
           <div className="lg:col-span-4 flex flex-col items-center sm:items-start">
-            <div
-              className={`relative rounded-3xl overflow-hidden shadow-2xl border max-w-sm w-full group ${
-                isDark ? "border-slate-700/60 shadow-black/90" : "border-slate-200 shadow-xl"
-              }`}
-            >
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl border theme-border-strong max-w-sm w-full group">
               <img
                 src={
                   movie.poster_path
@@ -255,10 +221,8 @@ function MovieDetails() {
                 onClick={handleToggleFav}
                 className={`flex flex-col items-center justify-center gap-1.5 py-3 rounded-2xl text-xs font-semibold border transition ${
                   fav
-                    ? "bg-rose-500 text-white border-rose-400 shadow-lg shadow-rose-500/20"
-                    : isDark
-                    ? "glass-panel text-slate-300 hover:text-white hover:border-rose-500/40"
-                    : "bg-white border-slate-200 text-slate-700 hover:text-rose-600 hover:border-rose-400 shadow-sm"
+                    ? "theme-danger-active"
+                    : "glass-panel theme-text-muted theme-danger-hover shadow-sm"
                 }`}
               >
                 <i className={`fa-heart text-base ${fav ? "fa-solid" : "fa-regular"}`}></i>
@@ -269,10 +233,8 @@ function MovieDetails() {
                 onClick={handleToggleWatched}
                 className={`flex flex-col items-center justify-center gap-1.5 py-3 rounded-2xl text-xs font-semibold border transition ${
                   watched
-                    ? "bg-emerald-500 text-white border-emerald-400 shadow-lg shadow-emerald-500/20"
-                    : isDark
-                    ? "glass-panel text-slate-300 hover:text-white hover:border-emerald-500/40"
-                    : "bg-white border-slate-200 text-slate-700 hover:text-emerald-600 hover:border-emerald-400 shadow-sm"
+                    ? "theme-success-active"
+                    : "glass-panel theme-text-muted theme-success-hover shadow-sm"
                 }`}
               >
                 <i className="fa-solid fa-check text-base"></i>
@@ -283,10 +245,8 @@ function MovieDetails() {
                 onClick={handleToggleWatchlist}
                 className={`flex flex-col items-center justify-center gap-1.5 py-3 rounded-2xl text-xs font-semibold border transition ${
                   inWatchlist
-                    ? "bg-amber-500 text-slate-950 border-amber-400 shadow-lg shadow-amber-500/20"
-                    : isDark
-                    ? "glass-panel text-slate-300 hover:text-white hover:border-amber-500/40"
-                    : "bg-white border-slate-200 text-slate-700 hover:text-amber-600 hover:border-amber-400 shadow-sm"
+                    ? "theme-watchlist-active"
+                    : "glass-panel theme-text-muted theme-watchlist-hover shadow-sm"
                 }`}
               >
                 <i
@@ -305,126 +265,72 @@ function MovieDetails() {
             <div>
               <div className="flex flex-wrap items-center gap-2.5 mb-2">
                 {movie.status && (
-                  <span className="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-500">
+                  <span className="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md border theme-accent-badge">
                     {movie.status}
                   </span>
                 )}
                 {movie.release_date && (
-                  <span
-                    className={`text-xs font-medium ${
-                      isDark ? "text-slate-300" : "text-slate-600"
-                    }`}
-                  >
+                  <span className="text-xs font-medium theme-text-muted">
                     {movie.release_date.split("-")[0]}
                   </span>
                 )}
                 {runtimeDisplay && (
                   <>
-                    <span className="text-slate-400">•</span>
-                    <span
-                      className={`text-xs font-medium ${
-                        isDark ? "text-slate-300" : "text-slate-600"
-                      }`}
-                    >
+                    <span className="theme-text-dim">•</span>
+                    <span className="text-xs font-medium theme-text-muted">
                       {runtimeDisplay}
                     </span>
                   </>
                 )}
               </div>
 
-              <h1
-                className={`text-3xl sm:text-5xl font-black tracking-tight leading-tight drop-shadow-md ${
-                  isDark ? "text-white" : "text-slate-900"
-                }`}
-              >
+              <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight drop-shadow-md theme-text-strong">
                 {movie.title}
               </h1>
 
               {movie.tagline && (
-                <p className="mt-2 text-base sm:text-lg text-amber-500 italic font-medium drop-shadow">
+                <p className="mt-2 text-base sm:text-lg theme-accent-text italic font-medium drop-shadow">
                   &ldquo;{movie.tagline}&rdquo;
                 </p>
               )}
             </div>
 
             {/* Ratings & Key Metrics Row */}
-            <div
-              className={`flex flex-wrap items-center gap-4 py-4 rounded-2xl px-5 border ${
-                isDark
-                  ? "border-slate-700/60 glass-panel"
-                  : "bg-white border-slate-200 shadow-sm"
-              }`}
-            >
+            <div className="flex flex-wrap items-center gap-4 py-4 rounded-2xl px-5 border glass-panel shadow-sm">
               <div className="flex items-center gap-2">
-                <div className="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-500 text-lg font-bold">
+                <div className="w-12 h-12 rounded-xl border theme-accent-badge flex items-center justify-center text-lg font-bold">
                   <i className="fa-solid fa-star"></i>
                 </div>
                 <div>
-                  <div
-                    className={`text-lg font-bold leading-none ${
-                      isDark ? "text-white" : "text-slate-900"
-                    }`}
-                  >
+                  <div className="text-lg font-bold leading-none theme-text-strong">
                     {movie.vote_average ? movie.vote_average.toFixed(1) : "N/A"}{" "}
-                    <span
-                      className={`text-xs font-normal ${
-                        isDark ? "text-slate-400" : "text-slate-500"
-                      }`}
-                    >
+                    <span className="text-xs font-normal theme-text-dim">
                       / 10
                     </span>
                   </div>
-                  <div
-                    className={`text-[11px] mt-0.5 ${
-                      isDark ? "text-slate-300" : "text-slate-500"
-                    }`}
-                  >
+                  <div className="text-[11px] mt-0.5 theme-text-muted">
                     {movie.vote_count?.toLocaleString()} votes ({votePercent}% liked)
                   </div>
                 </div>
               </div>
 
               {director && (
-                <div
-                  className={`pl-4 border-l ${
-                    isDark ? "border-slate-700/60" : "border-slate-200"
-                  }`}
-                >
-                  <div
-                    className={`text-[11px] font-semibold uppercase tracking-wider ${
-                      isDark ? "text-slate-400" : "text-slate-500"
-                    }`}
-                  >
+                <div className="pl-4 border-l theme-border">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider theme-text-dim">
                     Directed by
                   </div>
-                  <div
-                    className={`text-sm font-bold ${
-                      isDark ? "text-white" : "text-slate-900"
-                    }`}
-                  >
+                  <div className="text-sm font-bold theme-text-strong">
                     {director}
                   </div>
                 </div>
               )}
 
               {movie.original_language && (
-                <div
-                  className={`pl-4 border-l ${
-                    isDark ? "border-slate-700/60" : "border-slate-200"
-                  }`}
-                >
-                  <div
-                    className={`text-[11px] font-semibold uppercase tracking-wider ${
-                      isDark ? "text-slate-400" : "text-slate-500"
-                    }`}
-                  >
+                <div className="pl-4 border-l theme-border">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider theme-text-dim">
                     Language
                   </div>
-                  <div
-                    className={`text-sm font-bold uppercase ${
-                      isDark ? "text-white" : "text-slate-900"
-                    }`}
-                  >
+                  <div className="text-sm font-bold uppercase theme-text-strong">
                     {movie.original_language}
                   </div>
                 </div>
@@ -437,11 +343,7 @@ function MovieDetails() {
                 {movie.genres.map((genre) => (
                   <span
                     key={genre.id}
-                    className={`text-xs font-semibold px-3 py-1 rounded-xl border transition shadow-sm ${
-                      isDark
-                        ? "bg-slate-900/90 border-slate-700 text-slate-200 hover:border-amber-500/40"
-                        : "bg-white border-slate-200 text-slate-700 hover:border-amber-500"
-                    }`}
+                    className="text-xs font-semibold px-3 py-1 rounded-xl border theme-surface theme-card-hover transition shadow-sm"
                   >
                     {genre.name}
                   </span>
@@ -450,19 +352,11 @@ function MovieDetails() {
             )}
 
             {/* Storyline / Overview */}
-            <div
-              className={`space-y-2 p-5 rounded-2xl border ${
-                isDark ? "glass-panel border-slate-800" : "bg-white border-slate-200 shadow-sm"
-              }`}
-            >
-              <h3 className="text-xs font-bold uppercase tracking-wider text-amber-500">
+            <div className="space-y-2 p-5 rounded-2xl border glass-panel shadow-sm">
+              <h3 className="text-xs font-bold uppercase tracking-wider theme-accent-text">
                 Storyline Overview
               </h3>
-              <p
-                className={`text-sm sm:text-base leading-relaxed ${
-                  isDark ? "text-slate-200" : "text-slate-700"
-                }`}
-              >
+              <p className="text-sm sm:text-base leading-relaxed theme-text">
                 {movie.overview || "No overview available for this film."}
               </p>
             </div>
@@ -471,45 +365,21 @@ function MovieDetails() {
             {(movie.budget > 0 || movie.revenue > 0) && (
               <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 pt-2">
                 {movie.budget > 0 && (
-                  <div
-                    className={`rounded-2xl p-4 border ${
-                      isDark
-                        ? "glass-panel border-slate-800"
-                        : "bg-white border-slate-200 shadow-sm"
-                    }`}
-                  >
-                    <span
-                      className={`text-[11px] font-semibold uppercase ${
-                        isDark ? "text-slate-400" : "text-slate-500"
-                      }`}
-                    >
+                  <div className="rounded-2xl p-4 border glass-panel shadow-sm">
+                    <span className="text-[11px] font-semibold uppercase theme-text-dim">
                       Budget
                     </span>
-                    <div
-                      className={`text-base font-bold mt-0.5 ${
-                        isDark ? "text-white" : "text-slate-900"
-                      }`}
-                    >
+                    <div className="text-base font-bold mt-0.5 theme-text-strong">
                       ${movie.budget.toLocaleString()}
                     </div>
                   </div>
                 )}
                 {movie.revenue > 0 && (
-                  <div
-                    className={`rounded-2xl p-4 border ${
-                      isDark
-                        ? "glass-panel border-slate-800"
-                        : "bg-white border-slate-200 shadow-sm"
-                    }`}
-                  >
-                    <span
-                      className={`text-[11px] font-semibold uppercase ${
-                        isDark ? "text-slate-400" : "text-slate-500"
-                      }`}
-                    >
+                  <div className="rounded-2xl p-4 border glass-panel shadow-sm">
+                    <span className="text-[11px] font-semibold uppercase theme-text-dim">
                       Box Office Revenue
                     </span>
-                    <div className="text-base font-bold text-emerald-500 mt-0.5">
+                    <div className="text-base font-bold theme-success-text mt-0.5">
                       ${movie.revenue.toLocaleString()}
                     </div>
                   </div>
@@ -524,7 +394,7 @@ function MovieDetails() {
                   href={`https://www.youtube.com/watch?v=${trailer.key}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-red-600 hover:bg-red-500 shadow-xl shadow-red-600/25 transition transform hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider theme-btn-trailer shadow-xl transition transform hover:-translate-y-0.5"
                 >
                   <i className="fa-brands fa-youtube text-base"></i>
                   <span>Watch Official Trailer</span>
@@ -536,30 +406,18 @@ function MovieDetails() {
 
         {/* Cast Section */}
         {topCast.length > 0 && (
-          <div
-            className={`space-y-4 pt-6 border-t ${
-              isDark ? "border-slate-800/80" : "border-slate-200"
-            }`}
-          >
-            <h3
-              className={`text-lg sm:text-xl font-bold flex items-center gap-2 ${
-                isDark ? "text-white" : "text-slate-900"
-              }`}
-            >
-              <i className="fa-solid fa-users text-amber-500 text-sm"></i>
+          <div className="space-y-4 pt-6 border-t theme-border">
+            <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2 theme-text-strong">
+              <i className="fa-solid fa-users theme-accent-text text-sm"></i>
               Top Billed Cast
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4">
               {topCast.map((actor) => (
                 <div
                   key={actor.id}
-                  className={`rounded-2xl overflow-hidden border flex flex-col text-center ${
-                    isDark
-                      ? "glass-panel border-slate-800/80"
-                      : "bg-white border-slate-200 shadow-sm"
-                  }`}
+                  className="rounded-2xl overflow-hidden border glass-panel shadow-sm flex flex-col text-center"
                 >
-                  <div className="aspect-[3/4] w-full bg-slate-950 overflow-hidden">
+                  <div className="aspect-[3/4] w-full theme-media-bg overflow-hidden">
                     <img
                       src={
                         actor.profile_path
@@ -572,18 +430,10 @@ function MovieDetails() {
                     />
                   </div>
                   <div className="p-2 flex-1 flex flex-col justify-center">
-                    <p
-                      className={`text-xs font-bold line-clamp-1 ${
-                        isDark ? "text-white" : "text-slate-900"
-                      }`}
-                    >
+                    <p className="text-xs font-bold line-clamp-1 theme-text-strong">
                       {actor.name}
                     </p>
-                    <p
-                      className={`text-[10px] line-clamp-1 ${
-                        isDark ? "text-slate-400" : "text-slate-500"
-                      }`}
-                    >
+                    <p className="text-[10px] line-clamp-1 theme-text-muted">
                       {actor.character}
                     </p>
                   </div>
@@ -595,17 +445,9 @@ function MovieDetails() {
 
         {/* Similar / Recommended Movies */}
         {similarMovies.length > 0 && (
-          <div
-            className={`space-y-4 pt-6 border-t ${
-              isDark ? "border-slate-800/80" : "border-slate-200"
-            }`}
-          >
-            <h3
-              className={`text-lg sm:text-xl font-bold flex items-center gap-2 ${
-                isDark ? "text-white" : "text-slate-900"
-              }`}
-            >
-              <i className="fa-solid fa-sparkles text-amber-500 text-sm"></i>
+          <div className="space-y-4 pt-6 border-t theme-border">
+            <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2 theme-text-strong">
+              <i className="fa-solid fa-sparkles theme-accent-text text-sm"></i>
               More Like This
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-5">
